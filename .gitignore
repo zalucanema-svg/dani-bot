@@ -11,3 +11,6 @@ database/config.json
 
 # respaldos temporales
 *.bak
+
+# workflows requieren permiso workflow en el token
+.github/workflows/
