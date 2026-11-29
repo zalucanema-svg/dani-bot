@@ -1,0 +1,30 @@
+[
+  {
+    "match": "Jhoswart",
+    "answer": "Te brindo un helado de 3 pisos?"
+  },
+  {
+    "match": "Si",
+    "answer": "Okey"
+  },
+  {
+    "match": "Jaja",
+    "answer": "de que te ríes?"
+  },
+  {
+    "match": "De algo",
+    "answer": "no PS tan gracioso"
+  },
+  {
+    "match": "hola",
+    "answer": "cállese y vayase"
+  },
+  {
+    "match": "cállese usted sapa",
+    "answer": "venga y cálleme, verdad soy un bot no podés jajaja"
+  },
+  {
+    "match": "pura falla",
+    "answer": "hay no vallase ombe estresante"
+  }
+]

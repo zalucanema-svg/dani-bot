@@ -1,0 +1,13 @@
+node_modules/
+.vscode
+assets/auth/baileys
+assets/temp/
+assets/temp/wa-logs.txt
+
+# secretos y datos locales
+database/config.json
+.env
+*.log
+
+# respaldos temporales
+*.bak

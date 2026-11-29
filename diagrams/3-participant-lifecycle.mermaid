@@ -1,0 +1,53 @@
+sequenceDiagram
+    autonumber
+    participant Admin as 👮 Admin
+    participant Bot as 🤖 Takeshi Bot
+    participant User as 👤 Nuevo miembro
+
+    Note over Admin,User: 🚀 CUANDO ALGUIEN ENTRA O SALE DEL GRUPO
+
+    %% ========== ALGUIEN ENTRA ==========
+    rect rgb(230, 240, 255)
+        Note over Admin,User: ✅ Alguien entra en el grupo
+        
+        Admin->>Bot: Añade a @João al grupo
+        Bot->>Bot: Detecta que alguien entró
+        
+        Bot->>Bot: ¿Está activada la bienvenida?<br/>(comando: /welcome on)
+        
+        alt Bienvenida activada
+            Bot->>Bot: Obtiene el mensaje de bienvenida
+            Note over Bot: Sustituye:<br/>{nome} → João<br/>{grupo} → Nombre del grupo
+            Bot->>User: 👋 "¡Bienvenido João al grupo XYZ!"
+            Note over User: ✅ El nuevo miembro recibe el mensaje
+        else Bienvenida desactivada
+            Note over Bot: ℹ️ No hace nada
+        end
+    end
+
+    %% ========== ALGUIEN SALE ==========
+    rect rgb(240, 255, 240)
+        Note over Admin,User: ❌ Alguien sale del grupo
+        
+        Admin->>Bot: Expulsa a @Maria del grupo
+        Bot->>Bot: Detecta que alguien salió
+        
+        Bot->>Bot: ¿Está activado el mensaje de salida?<br/>(comando: /exit on)
+        
+        alt Mensaje de salida activado
+            Bot->>Bot: Obtiene el mensaje de despedida
+            Note over Bot: Sustituye:<br/>{nome} → Maria<br/>{grupo} → Nombre del grupo
+            Bot->>Admin: 👋 "Maria salió del grupo XYZ"
+            Note over Admin: ✅ El grupo recibe la notificación
+        else Mensaje de salida desactivado
+            Note over Bot: ℹ️ No hace nada
+        end
+        
+        Bot->>Bot: Limpia los datos de Maria<br/>(si estaba silenciada, etc.)
+    end
+
+    %% ========== RESUMEN ==========
+    rect rgb(255, 255, 230)
+        Note over Admin,User: 📝 RESUMEN SIMPLE
+        Note over Admin,User: 1️⃣ Alguien entra o sale del grupo<br/>2️⃣ El bot lo detecta automáticamente<br/>3️⃣ Si está configurado, envía un mensaje personalizado<br/>4️⃣ Limpia los datos de quien salió<br/><br/>💡 ACTIVAR: /welcome on o /exit on<br/>💡 DESACTIVAR: /welcome off o /exit off
+    end

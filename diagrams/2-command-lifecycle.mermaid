@@ -1,0 +1,57 @@
+sequenceDiagram
+    autonumber
+    participant User as 👤 Usuario
+    participant Bot as 🤖 Takeshi Bot
+    participant Cmd as 📂 Archivo del comando
+
+    Note over User,Cmd: 🚀 CUANDO TÚ ENVÍAS UN COMANDO
+
+    %% ========== EL USUARIO ENVÍA ==========
+    rect rgb(230, 240, 255)
+        Note over User,Bot: 1️⃣ El usuario envía un comando
+        User->>Bot: /menu
+        Note over Bot: El bot recibe el mensaje
+    end
+
+    %% ========== EL BOT PROCESA ==========
+    rect rgb(240, 255, 240)
+        Note over Bot: 2️⃣ El bot verifica y busca el comando
+        
+        Bot->>Bot: Verifica si el grupo está activo
+        Bot->>Bot: Verifica si el prefijo es correcto (/)
+        Bot->>Bot: Busca el comando "menu"
+        
+        Note over Bot: Busca en:<br/>📁 src/commands/owner/<br/>📁 src/commands/admin/<br/>📁 src/commands/member/
+        
+        Bot->>Bot: ✅ Encontrado: member/menu.js
+        Bot->>Bot: Verifica si tienes permiso
+        
+        Note over Bot: Permiso según la carpeta:<br/>• owner/ = solo dueño del bot<br/>• admin/ = admins del grupo<br/>• member/ = cualquiera
+    end
+
+    %% ========== SE EJECUTA EL COMANDO ==========
+    rect rgb(255, 250, 230)
+        Note over Bot,Cmd: 3️⃣ Ejecuta el archivo del comando
+        
+        Bot->>Cmd: Llama a menu.js
+        
+        Note over Cmd: El archivo menu.js recibe todo listo:<br/>• sendReply (enviar respuesta)<br/>• sendImage (enviar imagen)<br/>• args (argumentos del comando)<br/>• ¡y más de 50 funciones listas!
+        
+        Cmd->>Cmd: Lógica del comando menu:
+        Note over Cmd: 1. Carga la imagen del menú<br/>2. Monta el texto con los comandos<br/>3. Envía imagen + texto
+        
+        Cmd->>Bot: sendImageFromFile(imagen, texto)
+    end
+
+    %% ========== RESPUESTA ==========
+    rect rgb(230, 255, 230)
+        Note over Bot,User: 4️⃣ El bot responde
+        Bot->>User: 📱 Envía el menú
+        Note over User: ✅ ¡Tú recibes la respuesta!
+    end
+
+    %% ========== RESUMEN ==========
+    rect rgb(255, 255, 230)
+        Note over User,Cmd: 📝 RESUMEN SIMPLE
+        Note over User,Cmd: 1️⃣ Tú envías: /menu<br/>2️⃣ El bot busca el archivo menu.js en las carpetas de comandos<br/>3️⃣ El bot verifica si puedes usarlo (permiso)<br/>4️⃣ El archivo menu.js se ejecuta y usa funciones listas<br/>5️⃣ Tú recibes la respuesta<br/><br/>💡 CONSEJO: ¡Cada comando es un archivo separado!<br/>No existe un "switch/case" gigante
+    end

@@ -1,0 +1,46 @@
+sequenceDiagram
+    autonumber
+    participant Dev as 👨‍💻 Tú
+    participant Bot as 🤖 Takeshi Bot
+    participant WA as 💬 WhatsApp
+
+    Note over Dev,WA: 🚀 CÓMO SE CONECTA EL BOT A WHATSAPP
+
+    %% ========== PRIMERA VEZ ==========
+    rect rgb(230, 240, 255)
+        Note over Dev,WA: 🆕 Primera vez ejecutando el bot
+        
+        Dev->>Bot: npm start
+        Bot->>Dev: "Introduce el número del bot: "
+        Dev->>Bot: 5511999999999
+        
+        Bot->>WA: Pide código de pareamiento
+        WA-->>Bot: Devuelve el código (p. ej.: 1234-5678)
+        Bot->>Dev: 🔑 Muestra el código: 1234-5678
+        
+        Note over Dev: Abre WhatsApp en el móvil<br/>Ve a "Dispositivos vinculados"<br/>Haz clic en "Vincular dispositivo"<br/>Introduce el código mostrado
+        
+        Dev->>WA: ✅ Código confirmado en el móvil
+        WA->>Bot: ¡Conexión autorizada!
+        Bot->>Bot: Guarda credenciales
+        
+        Note over Bot: ✅ ¡BOT CONECTADO!<br/>Ahora se conectará<br/>automáticamente siempre
+    end
+
+    %% ========== PRÓXIMAS VECES ==========
+    rect rgb(240, 255, 240)
+        Note over Dev,WA: 🔄 Las próximas veces
+        
+        Dev->>Bot: npm start
+        Bot->>Bot: Carga las credenciales guardadas
+        Bot->>WA: Se conecta automáticamente
+        WA-->>Bot: ✅ ¡Conectado!
+        
+        Note over Bot: ✅ ¡LISTO!<br/>El bot ya está en línea<br/>y esperando mensajes
+    end
+
+    %% ========== RESUMEN ==========
+    rect rgb(255, 255, 230)
+        Note over Dev,WA: 📝 RESUMEN SIMPLE
+        Note over Dev,WA: 1️⃣ Primera vez: npm start → Introduce número → Código → Confirma en el móvil<br/>2️⃣ Próximas veces: npm start → Se conecta solo<br/>3️⃣ Las credenciales se guardan en: assets/auth/baileys/
+    end
