@@ -9,7 +9,15 @@ export default {
   /**
    * @param {CommandHandleProps} props
    */
-  handle: async ({ fullArgs, sendText, socket, remoteJid, sendReact }) => {
+  handle: async ({
+    fullArgs,
+    sendText,
+    socket,
+    remoteJid,
+    sendReact,
+    deleteMessage,
+    webMessage,
+  }) => {
     const message = fullArgs?.trim();
 
     if (!message) {
@@ -24,5 +32,11 @@ export default {
 
     await sendReact("📢");
     await sendText(message, mentions, { withBotEmoji: false });
+
+    try {
+      await deleteMessage(webMessage.key);
+    } catch {
+      // Si el bot no tiene permisos para borrar el mensaje del comando, se ignora.
+    }
   },
 };
